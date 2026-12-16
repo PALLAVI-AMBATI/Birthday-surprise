@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Dear Sister ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #ffe1ec;
+    color: #713c58;
+    overflow-x: hidden;
+}
+
+/* AUTOMATIC FULL WEBSITE BACKGROUND */
+
+.background-slideshow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: imageSlide 30s infinite;
+}
+
+.bg-slide:nth-child(1) {
+    background-image: url("assets/background/bg1.jpg");
+    animation-delay: 0s;
+}
+
+.bg-slide:nth-child(2) {
+    background-image: url("assets/background/bg2.jpg");
+    animation-delay: 6s;
+}
+
+.bg-slide:nth-child(3) {
+    background-image: url("assets/background/bg3.jpg");
+    animation-delay: 12s;
+}
+
+.bg-slide:nth-child(4) {
+    background-image: url("assets/background/bg4.jpg");
+    animation-delay: 18s;
+}
+
+.bg-slide:nth-child(5) {
+    background-image: url("assets/background/bg5.jpg");
+    animation-delay: 24s;
+}
+
+@keyframes imageSlide {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+
+    4% {
+        opacity: 1;
+    }
+
+    18% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+
+    24% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* LIGHT OVERLAY FOR READABLE TEXT */
+
+.background-slideshow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 230, 242, 0.35);
+}
+
+/* KEEP WEBSITE CONTENT ABOVE BACKGROUND */
+
+.site-content {
+    position: relative;
+    z-index: 1;
+}
+
+header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 15px;
+    position: relative;
+}
+
+h1 {
+    color: #e84393;
+    font-size: clamp(2.3rem, 7vw, 4.5rem);
+    margin-bottom: 20px;
+    animation: fadeIn 2s ease;
+}
+
+header p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #e84393;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c21870;
+    transform: scale(1.06);
+}
+
+section {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+h2 {
+    color: #e84393;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.message {
+    max-width: 750px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #e8439320;
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #a94b7825;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    transform: scale(1.05) rotate(1deg);
+}
+
+/* VIDEO AND AUDIO */
+
+.media-box {
+    max-width: 750px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #e8439320;
+}
+
+video {
+    width: 100%;
+    border-radius: 15px;
+}
+
+audio {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.audio-link {
+    display: inline-block;
+    color: #e84393;
+    margin-top: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    padding: 35px;
+    background: rgba(247, 197, 218, 0.95);
+    text-align: center;
+    font-size: 17px;
+}
+
+/* IMAGE POPUP WITH PERSONAL MESSAGE */
+
+#imagePopup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup-content {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    animation: popupAnimation 0.4s ease;
+}
+
+@keyframes popupAnimation {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#popupImage {
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+#photoMessage {
+    color: #e84393;
+    font-size: 21px;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+.close {
+    position: absolute;
+    top: 5px;
+    right: 15px;
+    color: #e84393;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e84393;
+    font-size: 25px;
+    pointer-events: none;
+    animation: floatUp 6s linear forwards;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+    section {
+        padding: 45px 5%;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery img {
+        height: 170px;
+    }
+
+    #photoMessage {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND IMAGE SLIDESHOW -->
+
+<div class="background-slideshow">
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+</div>
+
+<div class="site-content">
+
+<header>
+    <div style="font-size:65px;">🎂🎀💖</div>
+
+    <h1>Happy Birthday, My Dear Sister!</h1>
+
+    <p>To my forever friend, my happiness and my biggest blessing ❤️</p>
+
+    <button onclick="showSurprise()">
+        Click for Your Surprise 🎁
+    </button>
+
+    <p id="surprise" style="margin-top:25px;"></p>
+</header>
+
+<section>
+    <h2>💌 A Special Message For You</h2>
+
+    <div class="message">
+        My dearest sister ❤️,
+
+        <br><br>
+
+        Happy Birthday to the most special person in my life!
+
+        You are not just my sister, you are my best friend,
+        my biggest support and one of the most beautiful
+        blessings in my life.
+
+        <br><br>
+
+        Thank you for all the memories, laughter, silly fights
+        and endless love. No matter how much we grow,
+        you will always have a special place in my heart.
+
+        <br><br>
+
+        May all your dreams come true. May your life be filled
+        with happiness, success, love and beautiful moments.
+
+        <br><br>
+
+        I love you so much! ❤️
+
+        <br><br>
+
+        <b>Forever your loving sister! 💕</b>
+    </div>
+</section>
+
+<!-- PHOTO GALLERY WITH 12 DIFFERENT MESSAGES -->
+
+<section>
+    <h2>📸 Our Beautiful Memories</h2>
+
+    <p style="margin-bottom:25px;">
+        Every picture tells a beautiful story ❤️
+        <br>
+        Click each photo to read my special message! 💕
+    </p>
+
+    <div class="gallery">
+
+        <img src="D:\Sisterbirthday\asserts\photo1.jpeg"alt="Memory 1"
+        onclick="openImage(this, 'You are my favourite person and my forever happiness! ❤️')">
+
+        <img src="D:\Sisterbirthday\asserts\photo2.jpeg" alt="Memory 2"
+        onclick="openImage(this, 'Childhood memories are the sweetest. I wish we could relive them again! 🥰')">
+
+        <img src="D:\Sisterbirthday\asserts\photo3.jpeg" alt="Memory 3"
+        onclick="openImage(this, 'Every moment with you becomes a beautiful memory. 💕')">
+
+        <img src="D:\Sisterbirthday\asserts\photo4.jpeg" alt="Memory 4"
+        onclick="openImage(this, 'You make my world brighter just by being in it! 🌸')">
+
+        <img src="D:\Sisterbirthday\asserts\photo5.jpeg" alt="Memory 5"
+        onclick="openImage(this, 'No matter how many fights we have, you will always be my favourite sister! 😂❤️')">
+
+        <img src="D:\Sisterbirthday\asserts\photo6.jpeg" alt="Memory 6"
+        onclick="openImage(this, 'Your smile is one of my favourite things in this world! 😊')">
+
+        <img src="D:\Sisterbirthday\asserts\photo7.jpeg" alt="Memory 7"
+        onclick="openImage(this, 'Thank you for making even ordinary days special! 💖')">
+
+        <img src="D:\Sisterbirthday\asserts\photo8.jpeg" alt="Memory 8"
+        onclick="openImage(this, 'Distance or time can never change our beautiful bond! 🦋')">
+
+        <img src="D:\Sisterbirthday\asserts\photo9.jpeg" alt="Memory 9"
+        onclick="openImage(this, 'You are not just my sister, you are my built-in best friend! 💗')">
+
+        <img src="D:\Sisterbirthday\asserts\photo10.jpeg" alt="Memory 10"
+        onclick="openImage(this, 'No matter how much we fight, you will always be my favourite person. Love you AKKA! ❤️')">
+
+        <img src="D:\Sisterbirthday\asserts\photo11.jpeg" alt="Memory 11"
+        onclick="openImage(this, 'Life is more beautiful with you in it. Keep smiling and shining forever, my dear sister! 🥰')">
+
+        <img src="D:\Sisterbirthday\asserts\photo12.jpeg" alt="Memory 12"
+        onclick="openImage(this, 'Happy Birthday AKKA! I love you endlessly. Forever and always! 🎂❤️')">
+
+    </div>
+</section>
+
+<!-- VIDEO -->
+
+<section>
+    <h2>🎬 Our Special Video</h2>
+
+    <div class="media-box">
+
+        <p style="margin-bottom:20px;">
+            A little collection of unforgettable moments 💗
+        </p>
+
+        <video controls preload="metadata" playsinline>
+            <source src="D:\Sisterbirthday\asserts\video2.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+
+    </div>
+</section>
+
+<!-- AUDIO -->
+
+<section>
+    <h2>🎧 A Voice Message For You</h2>
+
+    <div class="media-box">
+
+        <p>
+            I have something special to say.
+            Listen to my little voice message! 🥰
+        </p>
+
+        <audio controls preload="metadata">
+            <source src="D:\Sisterbirthday\asserts\audio2.mp4" type="audio/mpeg">
+            Your browser does not support audio playback.
+        </audio>
+
+        <a class="audio-link"
+           href="D:\Sisterbirthday\asserts\audio1.mp3"
+           target="_blank">
+           Open My Audio Message ❤️
+        </a>
+
+    </div>
+</section>
+
+<section>
+    <h2>🌸 One Last Wish</h2>
+
+    <div class="message">
+        I wish you a lifetime of smiles, endless opportunities,
+        beautiful adventures and unlimited happiness.
+
+        <br><br>
+
+        Keep smiling, keep shining and always be yourself!
+
+        <br><br>
+
+        <span style="font-size:30px;">❤️ 🎂 🎀 🥳</span>
+
+        <br>
+
+        <b>Happy Birthday Once Again!</b>
+    </div>
+</section>
+
+<footer>
+    Made with endless love ❤️ Just for you!
+    <br><br>
+    Forever Sisters 💕
+</footer>
+
+</div>
+
+<!-- IMAGE POPUP -->
+
+<div id="imagePopup" onclick="closeImage()">
+
+    <div class="popup-content" onclick="event.stopPropagation()">
+
+        <span class="close" onclick="closeImage()">&times;</span>
+
+        <img id="popupImage" src="" alt="Full size memory">
+
+        <h2 id="photoMessage"></h2>
+
+    </div>
+
+</div>
+
+<script>
+
+// BIRTHDAY SURPRISE
+
+function showSurprise() {
+
+    document.getElementById("surprise").innerHTML =
+        "🎉 Surprise! You are the most precious gift in my life! ❤️ Love you forever! 🎂";
+
+    createHearts(35);
+}
+
+// FLOATING HEARTS
+
+function createHearts(count = 1) {
+
+    for (let i = 0; i < count; i++) {
+
+        let heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = ["❤️", "💕", "💖", "💗", "💝"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (4 + Math.random() * 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+}
+
+// AUTOMATIC FLOATING HEARTS
+
+setInterval(() => createHearts(2), 1200);
+
+// OPEN IMAGE WITH ITS PERSONAL MESSAGE
+
+function openImage(img, message) {
+
+    const popup = document.getElementById("imagePopup");
+
+    const popupImage = document.getElementById("popupImage");
+
+    const photoMessage = document.getElementById("photoMessage");
+
+    popupImage.src = img.src;
+
+    photoMessage.textContent = message;
+
+    popup.style.display = "flex";
+
+    createHearts(8);
+}
+
+// CLOSE IMAGE POPUP
+
+function closeImage() {
+
+    document.getElementById("imagePopup").style.display = "none";
+}
+
+// CLOSE POPUP USING ESCAPE KEY
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeImage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
